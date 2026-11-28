@@ -1,4 +1,5 @@
 ---
+const { showFeatured = true } = Astro.props;
 const featured = {
   client: 'JC Millwork · Phoenix, AZ',
   title: 'From a spreadsheet to a live job system',
@@ -59,7 +60,7 @@ const projects = [
       </p>
     </header>
 
-    <article class="pf">
+    {showFeatured && <article class="pf">
       <div class="pf__media">
         <img src={featured.image} alt={featured.imageAlt} width="1440" height="900" loading="lazy" decoding="async" />
       </div>
@@ -93,7 +94,7 @@ const projects = [
 
         <a class="link-more pf__link" href={featured.link.href} target="_blank" rel="noopener noreferrer">{featured.link.label}</a>
       </div>
-    </article>
+    </article>}
 
     <div class="pj">
       {projects.map((p) => (

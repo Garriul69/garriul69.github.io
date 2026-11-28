@@ -10,12 +10,14 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  sectionBase?: string;
 }
 
 const {
   title = 'Andy Gibran López Nambo — Modern Workplace, Cloud & Security Engineer',
   description = 'I find weaknesses in infrastructure and modernize how teams work — from the endpoint to the cloud. Microsoft Intune, Autopilot, Entra ID, CrowdStrike, PowerShell.',
   ogImage = '/og.png',
+  sectionBase = '/',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://gibranlopez.com');
@@ -50,7 +52,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://gibranlo
     <title>{title}</title>
   </head>
   <body>
-    <Navbar />
+    <Navbar sectionBase={sectionBase} />
     <main>
       <slot />
     </main>

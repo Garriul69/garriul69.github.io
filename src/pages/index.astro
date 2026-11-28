@@ -1,16 +1,156 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import Hero from '@/components/Hero.astro';
+import Projects from '@/components/Projects.astro';
 import Services from '@/components/Services.astro';
 import Experience from '@/components/Experience.astro';
-import Projects from '@/components/Projects.astro';
 import Contact from '@/components/Contact.astro';
+import Technologies from '@/components/Technologies.astro';
+import { site } from '@/lib/site';
+
 ---
 
-<Layout>
-  <Hero />
+<Layout sectionBase="" title="Andy Gibran López Nambo | IT Automation &amp; Microsoft 365" description="Portfolio of Andy Gibran López Nambo, an IT automation consultant working with Microsoft 365, endpoint management and QuickBooks integrations.">
+  <section class="opening" aria-labelledby="preview-title">
+    <div class="opening__inner">
+      <div class="intro">
+        <p class="identity">Andy Gibran López Nambo <span>IT Automation &amp; Microsoft 365</span></p>
+        <h1 id="preview-title">I automate business workflows and secure Windows fleets.</h1>
+        <p class="intro__body">I connected estimates, approvals and job tracking for a millwork company in Arizona and standardized deployment and daily patching across 110 Windows devices.</p>
+        <div class="intro__actions">
+          <a class="btn-magnetic btn-primary" href="#millwork-demo">Read the case study</a>
+          <a class="btn-magnetic btn-outline" href="#contact">Get in touch</a>
+        </div>
+        <p class="downloads">Download CV <a href={site.cv.en} download lang="en" aria-label="Download CV in English">English</a><a href={site.cv.es} download lang="es" aria-label="Descargar CV en español">Español</a></p>
+      </div>
+
+      <article class="feature" aria-labelledby="preview-case">
+        <img src="/projects/jc-millwork-demo/job-tracker.webp" width="1440" height="900" alt="JC Millwork Job Tracker showing bids and installations with sample data" fetchpriority="high" />
+        <div class="feature__body">
+          <p class="client">JC Millwork, Arizona</p>
+          <h2 id="preview-case"><a href="#millwork-demo">From Excel to a live job tracker</a></h2>
+          <p>Estimates go to QuickBooks. When a customer accepts, the job status updates automatically.</p>
+          <dl>
+            <div><dt>Jobs tracked</dt><dd>303</dd></div>
+            <div><dt>Jobs linked to QuickBooks estimates</dt><dd>248</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="fleet" aria-labelledby="preview-fleet">
+    <div>
+      <p class="client">Harinas Guadalupe</p>
+      <h2 id="preview-fleet">From manual setup to a managed Windows fleet</h2>
+      <p>I standardized device setup with Intune and Windows Autopilot, automated daily patching and deployed CrowdStrike Falcon.</p>
+    </div>
+    <dl>
+      <div><dt>PCs ready in one hour</dt><dd>3</dd></div>
+      <div><dt>Devices with automated patching</dt><dd>110</dd></div>
+      <div><dt>Devices moved to CrowdStrike</dt><dd>105</dd></div>
+    </dl>
+  </section>
+  <section class="demo" id="millwork-demo" aria-labelledby="demo-title">
+    <header>
+      <p class="client">JC Millwork</p>
+      <h2 id="demo-title">One record from quote to installation</h2>
+      <p>JC Millwork tracked jobs in Excel. I built a web app that brings estimates, approvals, production and installations into the same workflow.</p>
+    </header>
+    <ol class="workflow">
+      <li><h3>Prepare the estimate</h3><p>Use drawings to draft line items with Claude assistance, then review quantities, unit prices and margin before sending the proposal to QuickBooks Online.</p></li>
+      <li><h3>Sync the approval</h3><p>When a client accepts in QuickBooks, the Job Tracker updates the status automatically. The team can see which jobs are ready to move forward.</p></li>
+      <li><h3>Track the work</h3><p>Follow production and installation dates in one view, send email reminders and use QuickBooks hours to calculate labor cost per job.</p></li>
+    </ol>
+    <p class="demo__note">Screenshots use fictional jobs and prices.</p>
+    <div class="demo__gallery">
+      {[
+        { file: 'job-tracker', title: 'Track bids, production and installs' },
+        { file: 'estimate-breakdown', title: 'Review quantities, costs and markup' },
+        { file: 'proposal-preview', title: 'Preview the customer proposal' },
+      ].map(({ file, title }) => (
+        <figure>
+          <a href={`/projects/jc-millwork-demo/${file}.webp`}>
+            <img src={`/projects/jc-millwork-demo/${file}.webp`} alt={`${title}, with sample data`} width="1440" height="900" loading="lazy" />
+          </a>
+          <figcaption>{title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <Projects showFeatured={false} />
+  <section class="fleet totalplay" aria-labelledby="preview-fiber">
+    <div>
+      <p class="client">TotalPlay</p>
+      <h2 id="preview-fiber">Fiber test reports in one day</h2>
+      <p>I used VBA to trace optical power tests and automate the project reports and deliverables.</p>
+    </div>
+    <dl>
+      <div><dt>Manual reporting</dt><dd>Weeks</dd></div>
+      <div><dt>With VBA automation</dt><dd>1 day</dd></div>
+    </dl>
+  </section>
   <Services />
   <Experience />
-  <Projects />
+  <div class="technology"><Technologies /></div>
   <Contact />
 </Layout>
+
+<style>
+  .opening {
+    background: #edf3f4;
+    padding: clamp(3rem, 6vw, 6rem) 1.5rem clamp(3rem, 6vw, 6rem);
+  }
+  .opening__inner, .fleet {
+    max-width: 1200px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .identity { color: #0b5f6b; font-size: 1rem; font-weight: 700; }
+  .identity span { display: block; color: #465962; font-weight: 500; }
+  h1 {
+    color: #12202b;
+    font-size: clamp(2.55rem, 4.65vw, 4.65rem);
+    line-height: .99;
+    letter-spacing: -.055em;
+    font-weight: 650;
+    margin: 1.15rem 0;
+    max-width: 15ch;
+  }
+  .intro__body { max-width: 41ch; color: #364b55; font-size: 1.18rem; }
+  .intro__actions, .downloads { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.35rem; }
+  .downloads { font-size: .95rem; color: #364b55; }
+  .downloads a { color: #0b5f6b; text-decoration: underline; text-underline-offset: .2em; }
+  .feature { background: #fff; border: 1px solid #cbdadd; border-radius: 16px; overflow: hidden; }
+  .feature img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; object-position: top; }
+  .feature__body { padding: clamp(1.15rem, 2.6vw, 2rem); }
+  .client { color: #0b5f6b; font-weight: 650; font-size: .95rem; }
+  h2 { font-size: clamp(1.65rem, 3vw, 2.6rem); font-weight: 650; letter-spacing: -.035em; margin: .45rem 0 .65rem; }
+  h2 a:hover { text-decoration: underline; }
+  dl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1rem; margin-top: 1.25rem; border-top: 1px solid #cbdadd; padding-top: 1rem; }
+  dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .25rem; }
+  dt { color: #465962; font-size: .9rem; line-height: 1.25; }
+  dd { color: #0b5f6b; font-size: clamp(1.85rem, 4vw, 3rem); line-height: 1; font-weight: 650; }
+  .fleet { padding: clamp(2.5rem, 6vw, 5rem) 1.5rem; }
+  .fleet dl { margin-top: 0; }
+  .totalplay { border-bottom: 1px solid #cbdadd; }
+  .technology { padding: 0 1.5rem 3rem; }
+  .demo { max-width: 1200px; margin-inline: auto; padding: clamp(3rem, 7vw, 6rem) 1.5rem; }
+  .demo header { max-width: 59ch; margin-bottom: 1.5rem; }
+  .workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: 2rem 0; border-block: 1px solid #cbdadd; }
+  .workflow li { padding: 1.4rem; }
+  .workflow li + li { border-left: 1px solid #cbdadd; }
+  .workflow h3 { margin: 0 0 .6rem; color: #0b5f6b; font-size: 1.15rem; font-weight: 700; }
+  .workflow p, .demo__note { color: #465962; }
+  .demo__gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: .75rem; }
+  .demo__gallery img { width: 100%; height: auto; display: block; border: 1px solid #cbdadd; border-radius: 8px; }
+  .demo__gallery figcaption { color: #364b55; margin-top: .4rem; }
+  :global(header.navbar) { position: sticky; }
+  @media (max-width: 760px) {
+    .opening__inner, .fleet { grid-template-columns: 1fr; }
+    .fleet { gap: 1.5rem; }
+    .demo__gallery, .workflow { grid-template-columns: 1fr; }
+    .workflow li + li { border-left: 0; border-top: 1px solid #cbdadd; }
+  }
+</style>
