@@ -1,26 +1,30 @@
 ---
 import { site } from '@/lib/site';
+
+const LINKEDIN_URL = 'https://linkedin.com/in/agibranlopez';
 ---
 
 <section id="contact" class="contact" aria-labelledby="contact-title">
   <div class="contact__inner">
     <h2 id="contact-title" class="contact__title">
-      Let's secure and modernize your IT.
+      Have a repetitive process or a Windows fleet to standardize?
     </h2>
     <p class="contact__lead">
-      Tell me about your environment and I'll reply with where I'd start.
-      Available for remote engagements with U.S. teams.
+      Tell me what is taking your team the most time, and I’ll help you turn it into a reliable, repeatable process.
     </p>
 
     <div class="contact__actions">
-      {site.email && (
-        <a href={`mailto:${site.email}`} class="contact__btn contact__btn--primary">Email me</a>
-      )}
-      {site.linkedin && (
-        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="contact__btn contact__btn--ghost">LinkedIn</a>
-      )}
-      <a href={site.github} target="_blank" rel="noopener noreferrer" class="contact__btn contact__btn--ghost">GitHub</a>
+      <a
+        href={site.email ? `mailto:${site.email}` : LINKEDIN_URL}
+        {...(site.email ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+        class="contact__btn contact__btn--primary"
+      >Start a conversation</a>
+      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="contact__btn contact__btn--ghost">Connect on LinkedIn</a>
     </div>
+
+    <p class="contact__note">
+      Based in Mexico (CST, UTC−6) and available for freelance and part-time projects in automation, Microsoft 365, Intune, and API integrations.
+    </p>
 
     <p class="contact__cv">
       Download my CV:
@@ -85,6 +89,13 @@ import { site } from '@/lib/site';
     border: 1px solid #3A4E5C;
   }
   .contact__btn--ghost:hover { border-color: #fff; color: #fff; }
+  .contact__note {
+    margin: 1.5rem auto 0;
+    max-width: 540px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
   .contact__cv {
     margin-top: 1.75rem;
     font-size: 0.9375rem;

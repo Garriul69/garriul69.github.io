@@ -13,14 +13,20 @@ import { site } from '@/lib/site';
   <section class="opening" aria-labelledby="preview-title">
     <div class="opening__inner">
       <div class="intro">
-        <p class="identity">Andy Gibran López Nambo <span>IT Automation &amp; Microsoft 365</span></p>
+        <p class="identity">Andy Gibran López Nambo <span>IT Automation · Microsoft 365 · Intune · API Integrations</span></p>
         <h1 id="preview-title">I automate business workflows and secure Windows fleets.</h1>
-        <p class="intro__body">I connected estimates, approvals and job tracking for a millwork company in Arizona and standardized deployment and daily patching across 110 Windows devices.</p>
+        <p class="intro__body">I help companies eliminate repetitive IT work, standardize Windows device management, and connect business tools to the workflows they already use.</p>
+        <p class="availability">Based in Mexico (CST, UTC−6) · Currently working remotely with a U.S. company · Available for freelance and part-time projects · English: B2, professional working proficiency</p>
+        <ul class="proof" aria-label="Results">
+          <li><strong>110</strong> Windows devices standardized with Intune, Entra ID, and Autopilot</li>
+          <li><strong>303</strong> jobs managed through a QuickBooks Online integration</li>
+          <li><strong>3</strong> PCs deployed in 1 hour, down from about 2 days per PC</li>
+        </ul>
         <div class="intro__actions">
-          <a class="btn-magnetic btn-primary" href="#millwork-demo">Read the case study</a>
-          <a class="btn-magnetic btn-outline" href="#contact">Get in touch</a>
+          <a class="btn-magnetic btn-primary" href="#contact">Talk about your project</a>
         </div>
         <p class="downloads">Download CV <a href={site.cv.en} download lang="en" aria-label="Download CV in English">English</a><a href={site.cv.es} download lang="es" aria-label="Descargar CV en español">Español</a></p>
+        <p class="fit">Best fit: automation, Microsoft 365, Intune, and API integration projects.</p>
       </div>
 
       <article class="feature" aria-labelledby="preview-case">
@@ -122,6 +128,10 @@ import { site } from '@/lib/site';
   .intro__actions, .downloads { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.35rem; }
   .downloads { font-size: .95rem; color: #364b55; }
   .downloads a { color: #0b5f6b; text-decoration: underline; text-underline-offset: .2em; }
+  .availability { max-width: 52ch; margin-top: .9rem; color: #465962; font-size: .95rem; line-height: 1.5; }
+  .proof { list-style: none; padding: 1rem 0 0; margin: 1.25rem 0 0; border-top: 1px solid #cbdadd; display: grid; gap: .55rem; max-width: 52ch; color: #364b55; font-size: 1rem; line-height: 1.4; }
+  .proof strong { color: #0b5f6b; font-weight: 700; }
+  .fit { margin-top: .75rem; max-width: 52ch; color: #465962; font-size: .9rem; }
   .feature { background: #fff; border: 1px solid #cbdadd; border-radius: 16px; overflow: hidden; }
   .feature img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; object-position: top; }
   .feature__body { padding: clamp(1.15rem, 2.6vw, 2rem); }
